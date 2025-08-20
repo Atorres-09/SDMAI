@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+  <h1>Tickets</h1>
+  <form method="POST" action="{{ url_for('tickets') }}">
+    {{ form.hidden_tag() }}
+    <div>
+      {{ form.status.label }} {{ form.status(class="form-control") }}
+    </div>
+    <div>
+      {{ form.priority.label }} {{ form.priority(class="form-control") }}
+    </div>
+    <div>
+      {{ form.search.label }} {{ form.search(class="form-control") }}
+    </div>
+    <div>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+
+  <ul>
+    {% for ticket in tickets %}
+      <li>{{ ticket.title }} - {{ ticket.status }} - {{ ticket.priority }}</li>
+      <form method="POST" action="{{ url_for('delete_ticket', ticket_id=ticket.id) }}">
+        {{ form.hidden_tag() }}
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form> 
+    {% endfor %}
+  </ul>
+{% endblock %}

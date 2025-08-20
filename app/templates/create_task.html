@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create New Task</h1>
+<form method="POST" action="{{ url_for('new_task') }}">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.title.label }} {{ form.title(class="form-control") }}
+    </div>
+    <div>
+        {{ form.description.label }} {{ form.description(class="form-control") }}
+    </div>
+    <div>
+        {{ form.status.label }} {{ form.status(class="form-control") }}
+    </div>
+    <div>
+        {{ form.due_date.label }} {{ form.due_date(class="form-control") }}
+    </div>
+    <div>
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
+{% endblock %}
